@@ -1,0 +1,2272 @@
+/* =========================================================
+   INVICTUS VIBES MUSIC
+   STYLE.CSS
+   ========================================================= */
+
+
+/* =========================================================
+   01. VARIÁVEIS
+   ========================================================= */
+
+:root {
+
+    --black: #050505;
+    --black-soft: #0b0b0b;
+    --black-light: #111111;
+
+    --gold: #d5a552;
+    --gold-light: #f0cb82;
+    --gold-dark: #9d712c;
+
+    --white: #f4f1ea;
+    --white-soft: #ddd9d0;
+
+    --gray: #aaa69e;
+    --gray-dark: #77736c;
+
+    --line: rgba(255, 255, 255, 0.10);
+
+    --max-width: 1180px;
+
+    --transition: 0.3s ease;
+
+}
+
+
+/* =========================================================
+   02. RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background: var(--black);
+
+    color: var(--white);
+
+    font-family: "Inter", sans-serif;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+}
+
+
+body,
+button,
+a {
+    -webkit-font-smoothing: antialiased;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   03. HEADER
+   ========================================================= */
+
+.site-header {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 82px;
+
+    z-index: 1000;
+
+    transition: var(--transition);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.92),
+            transparent
+        );
+
+}
+
+
+.site-header.scrolled {
+
+    background: rgba(5, 5, 5, 0.96);
+
+    backdrop-filter: blur(14px);
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+/* Container */
+
+.header-container {
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    height: 100%;
+
+    margin: auto;
+
+    padding:
+        0 5vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+/* =========================================================
+   04. LOGO
+   ========================================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    z-index: 20;
+
+}
+
+
+.brand img {
+
+    width: 145px;
+
+    height: 58px;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    mix-blend-mode: screen;
+
+    filter:
+        saturate(0.95)
+        contrast(1.08);
+
+}
+
+
+/* =========================================================
+   05. MENU
+   ========================================================= */
+
+.nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+
+.nav a {
+
+    position: relative;
+
+    color: #ddd;
+
+    font-size: 0.74rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.13em;
+
+    text-transform: uppercase;
+
+    transition: var(--transition);
+
+}
+
+
+.nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -8px;
+
+    width: 0;
+
+    height: 1px;
+
+    background: var(--gold-light);
+
+    transition: var(--transition);
+
+}
+
+
+.nav a:hover {
+
+    color: var(--gold-light);
+
+}
+
+
+.nav a:hover::after {
+
+    width: 100%;
+
+}
+
+
+/* =========================================================
+   06. MENU MOBILE
+   ========================================================= */
+
+.menu-toggle {
+
+    display: none;
+
+    width: 45px;
+
+    height: 45px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    position: relative;
+
+    z-index: 20;
+
+}
+
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 27px;
+
+    height: 2px;
+
+    margin: 6px auto;
+
+    background: var(--white);
+
+    transition: var(--transition);
+
+}
+
+
+/* =========================================================
+   07. HERO
+   ========================================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        130px 7vw 80px;
+
+    background:
+
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(180, 135, 55, 0.17),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            110deg,
+            #050505 20%,
+            rgba(5, 5, 5, 0.80) 55%,
+            rgba(5, 5, 5, 0.96) 100%
+        ),
+
+        url("assets/studio.jpg")
+        center / cover
+        no-repeat;
+
+}
+
+
+/* Overlay */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 80% 50%,
+            transparent 0%,
+            rgba(0, 0, 0, 0.70) 68%
+        );
+
+}
+
+
+/* Conteúdo */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 760px;
+
+}
+
+
+/* =========================================================
+   HERO - EYEBROW
+   ========================================================= */
+
+.eyebrow {
+
+    color: var(--gold-light);
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.22em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* =========================================================
+   HERO - TÍTULO
+   ========================================================= */
+
+.hero h1 {
+
+    margin:
+        22px 0;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size:
+        clamp(3.3rem, 8vw, 7.2rem);
+
+    font-weight: 800;
+
+    line-height: 1.02;
+
+    letter-spacing: -0.055em;
+
+}
+
+
+.hero h1 span {
+
+    display: block;
+
+    color: var(--gold-light);
+
+}
+
+
+.hero p {
+
+    max-width: 590px;
+
+    color: #c7c4be;
+
+    font-size: 1.08rem;
+
+}
+
+
+/* =========================================================
+   08. BOTÕES
+   ========================================================= */
+
+.hero-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-top: 34px;
+
+}
+
+
+.btn {
+
+    min-height: 52px;
+
+    padding:
+        0 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.12em;
+
+    font-size: 0.70rem;
+
+    font-weight: 800;
+
+    transition: var(--transition);
+
+}
+
+
+.btn-gold {
+
+    background: var(--gold);
+
+    color: #080808;
+
+}
+
+
+.btn-gold:hover {
+
+    background: var(--gold-light);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 35px rgba(213, 165, 82, 0.20);
+
+}
+
+
+.btn-outline {
+
+    border:
+        1px solid rgba(255, 255, 255, 0.28);
+
+    color: var(--white);
+
+}
+
+
+.btn-outline:hover {
+
+    border-color: var(--gold);
+
+    color: var(--gold-light);
+
+}
+
+
+/* =========================================================
+   09. SCROLL
+   ========================================================= */
+
+.scroll-note {
+
+    position: absolute;
+
+    left: 7vw;
+
+    bottom: 32px;
+
+    color: #777;
+
+    font-size: 0.63rem;
+
+    letter-spacing: 0.22em;
+
+}
+
+
+.scroll-note span {
+
+    color: var(--gold);
+
+    margin-left: 8px;
+
+}
+
+
+/* =========================================================
+   10. SEÇÕES
+   ========================================================= */
+
+.section {
+
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding:
+        120px 7vw;
+
+}
+
+
+.section-kicker {
+
+    color: var(--gold-light);
+
+    font-size: 0.70rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.22em;
+
+    text-transform: uppercase;
+
+}
+
+
+h2 {
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size:
+        clamp(2.7rem, 5vw, 5rem);
+
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.045em;
+
+}
+
+
+h2 em {
+
+    color: var(--gold-light);
+
+    font-style: normal;
+
+}
+
+
+/* =========================================================
+   11. SOBRE
+   ========================================================= */
+
+.intro {
+
+    max-width: none;
+
+    border-top:
+        1px solid var(--line);
+
+}
+
+
+.intro-grid {
+
+    max-width: var(--max-width);
+
+    margin:
+        45px auto 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 80px;
+
+}
+
+
+.lead {
+
+    margin-bottom: 22px;
+
+    color: #e7e2d9;
+
+    font-size: 1.45rem;
+
+    line-height: 1.5;
+
+}
+
+
+.muted {
+
+    color: var(--gray);
+
+}
+
+
+.small {
+
+    font-size: 0.86rem;
+
+}
+
+
+/* =========================================================
+   12. SERVIÇOS
+   ========================================================= */
+
+.services {
+
+    max-width: none;
+
+    background: #090909;
+
+}
+
+
+.services > * {
+
+    max-width: var(--max-width);
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 40px;
+
+    margin:
+        25px 0 50px;
+
+}
+
+
+.section-heading p {
+
+    max-width: 420px;
+
+    color: var(--gray);
+
+}
+
+
+/* Grid */
+
+.service-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 1px;
+
+    background: var(--line);
+
+}
+
+
+/* Card */
+
+.service-card {
+
+    min-height: 250px;
+
+    padding: 32px;
+
+    background: #0c0c0c;
+
+    transition: var(--transition);
+
+}
+
+
+.service-card:hover {
+
+    background: #151515;
+
+    transform: translateY(-4px);
+
+}
+
+
+.service-number {
+
+    color: var(--gold);
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.15em;
+
+}
+
+
+.service-card h3 {
+
+    margin:
+        48px 0 10px;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 1.35rem;
+
+    font-weight: 700;
+
+}
+
+
+.service-card p {
+
+    color: var(--gray);
+
+    font-size: 0.92rem;
+
+}
+
+
+.service-card.placeholder {
+
+    opacity: 0.60;
+
+    border:
+        1px dashed
+        rgba(213, 165, 82, 0.20);
+
+}
+
+
+/* =========================================================
+   13. STUDIO
+   ========================================================= */
+
+.studio {
+
+    max-width: none;
+
+    display: grid;
+
+    grid-template-columns:
+        1.05fr 0.95fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+    background: #050505;
+
+}
+
+
+/* Imagem */
+
+.studio-image {
+
+    position: relative;
+
+}
+
+
+.studio-image img {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 0.82;
+
+    object-fit: cover;
+
+    filter:
+        grayscale(1)
+        contrast(1.05);
+
+    transition: var(--transition);
+
+}
+
+
+.studio-image:hover img {
+
+    filter:
+        grayscale(0.75)
+        contrast(1.05);
+
+    transform: scale(1.01);
+
+}
+
+
+/* Label */
+
+.image-label {
+
+    position: absolute;
+
+    left: 18px;
+
+    bottom: 18px;
+
+    padding:
+        8px 12px;
+
+    color: var(--gold-light);
+
+    background:
+        rgba(0, 0, 0, 0.72);
+
+    font-size: 0.63rem;
+
+    letter-spacing: 0.18em;
+
+}
+
+
+/* =========================================================
+   TEXTO DO STUDIO
+   ========================================================= */
+
+.studio-copy {
+
+    position: relative;
+
+}
+
+
+.studio-copy h2 {
+
+    margin:
+        25px 0;
+
+}
+
+
+.studio-copy > p {
+
+    color: var(--gray);
+
+    max-width: 560px;
+
+}
+
+
+/* =========================================================
+   14. LISTA DE CARACTERÍSTICAS
+   ========================================================= */
+
+.feature-list {
+
+    list-style: none;
+
+    margin:
+        35px 0;
+
+    border-top:
+        1px solid var(--line);
+
+}
+
+
+.feature-list li {
+
+    padding:
+        16px 0;
+
+    border-bottom:
+        1px solid var(--line);
+
+    color: #ddd;
+
+}
+
+
+.feature-list span {
+
+    color: var(--gold);
+
+    margin-right: 18px;
+
+    font-size: 0.72rem;
+
+}
+
+
+/* =========================================================
+   15. INFORMAÇÕES DO STUDIO
+   ========================================================= */
+
+.studio-info {
+
+    max-width: none;
+
+    background: #090909;
+
+    border-top:
+        1px solid var(--line);
+
+}
+
+
+.studio-info > * {
+
+    max-width: var(--max-width);
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+.studio-info .section-heading {
+
+    margin-bottom: 50px;
+
+}
+
+
+.studio-info .service-card {
+
+    min-height: 220px;
+
+}
+
+
+.studio-info .service-card h3 {
+
+    margin-top: 40px;
+
+}
+
+
+.studio-info .service-card p {
+
+    max-width: 300px;
+
+}
+
+
+/* =========================================================
+   16. PORTFÓLIO
+   ========================================================= */
+
+.portfolio {
+
+    max-width: none;
+
+    background: #0b0b0b;
+
+}
+
+
+.portfolio > * {
+
+    max-width: var(--max-width);
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+.portfolio-grid {
+
+    display: grid;
+
+    gap: 12px;
+
+}
+
+
+/* Projeto */
+
+.project-card {
+
+    min-height: 115px;
+
+    padding:
+        24px 30px;
+
+    display: grid;
+
+    grid-template-columns:
+        80px 1fr 55px;
+
+    align-items: center;
+
+    border:
+        1px solid var(--line);
+
+    transition: var(--transition);
+
+}
+
+
+.project-card:hover {
+
+    border-color:
+        rgba(213, 165, 82, 0.45);
+
+    background: #101010;
+
+}
+
+
+.project-number {
+
+    color: var(--gold);
+
+    font-size: 0.75rem;
+
+}
+
+
+.project-card h3 {
+
+    font-family: "Montserrat", sans-serif;
+
+}
+
+
+.project-card p {
+
+    color: var(--gray);
+
+    font-size: 0.82rem;
+
+}
+
+
+/* Play */
+
+.play-button {
+
+    width: 45px;
+
+    height: 45px;
+
+    border:
+        1px solid var(--gold);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--gold-light);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+
+.play-button:hover {
+
+    background: var(--gold);
+
+    color: #000;
+
+    transform: scale(1.08);
+
+}
+
+
+/* =========================================================
+   17. ARTISTAS
+   ========================================================= */
+
+.artists {
+
+    max-width: none;
+
+    background: var(--black);
+
+}
+
+
+.artists-inner {
+
+    max-width: var(--max-width);
+
+    margin:
+        35px auto 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+
+}
+
+
+.artists-content p {
+
+    max-width: 500px;
+
+    margin-top: 25px;
+
+    color: var(--gray);
+
+}
+
+
+/* Placeholder */
+
+.artist-placeholder {
+
+    min-height: 280px;
+
+    border:
+        1px dashed
+        rgba(213, 165, 82, 0.35);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+
+.artist-placeholder span {
+
+    color: var(--gold);
+
+    font-size: 3rem;
+
+    font-weight: 200;
+
+}
+
+
+.artist-placeholder strong {
+
+    margin:
+        10px;
+
+    font-family: "Montserrat", sans-serif;
+
+}
+
+
+.artist-placeholder small {
+
+    color: var(--gray);
+
+}
+
+
+/* =========================================================
+   18. CALL TO ACTION
+   ========================================================= */
+
+.cta {
+
+    padding:
+        100px 7vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #17130c,
+            #080808
+        );
+
+    border-top:
+        1px solid
+        rgba(213, 165, 82, 0.18);
+
+    border-bottom:
+        1px solid
+        rgba(213, 165, 82, 0.18);
+
+}
+
+
+.cta h2 {
+
+    margin-top: 20px;
+
+}
+
+
+/* =========================================================
+   19. CONTACTOS
+   ========================================================= */
+
+.contacts {
+
+    max-width: none;
+
+}
+
+
+.contact-grid {
+
+    max-width: var(--max-width);
+
+    margin:
+        40px auto 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 90px;
+
+}
+
+
+.contact-intro p {
+
+    max-width: 500px;
+
+    margin-top: 25px;
+
+}
+
+
+/* Lista */
+
+.contact-list {
+
+    border-top:
+        1px solid var(--line);
+
+}
+
+
+.contact-list a {
+
+    min-height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid var(--line);
+
+    transition: var(--transition);
+
+}
+
+
+.contact-list a:hover {
+
+    color: var(--gold-light);
+
+    padding-left: 8px;
+
+}
+
+
+.contact-list span {
+
+    color: var(--gray-dark);
+
+    font-size: 0.78rem;
+
+}
+
+
+/* =========================================================
+   20. FOOTER
+   ========================================================= */
+
+footer {
+
+    min-height: 110px;
+
+    padding:
+        25px 7vw;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-top:
+        1px solid var(--line);
+
+    color: var(--gray-dark);
+
+    font-size: 0.76rem;
+
+}
+
+
+.footer-logo img {
+
+    width: 120px;
+
+    height: 50px;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    mix-blend-mode: screen;
+
+}
+
+
+footer > a {
+
+    color: var(--gold);
+
+    transition: var(--transition);
+
+}
+
+
+footer > a:hover {
+
+    color: var(--gold-light);
+
+}
+
+
+/* =========================================================
+   21. ANIMAÇÕES
+   ========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+.hero-content {
+
+    animation:
+        fadeUp 1s ease forwards;
+
+}
+
+
+/* =========================================================
+   22. TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+
+    .nav {
+
+        gap: 18px;
+
+    }
+
+
+    .nav a {
+
+        font-size: 0.67rem;
+
+    }
+
+
+    .intro-grid {
+
+        gap: 45px;
+
+    }
+
+
+    .studio {
+
+        gap: 50px;
+
+    }
+
+
+    .studio-info .service-card {
+
+        min-height: 210px;
+
+    }
+
+}
+
+
+/* =========================================================
+   23. MENU MOBILE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+
+    .nav {
+
+        position: absolute;
+
+        top: 82px;
+
+        left: 0;
+
+        right: 0;
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 0;
+
+        padding:
+            10px 7vw 25px;
+
+        background:
+            rgba(5, 5, 5, 0.98);
+
+        border-bottom:
+            1px solid var(--line);
+
+    }
+
+
+    .nav.open {
+
+        display: flex;
+
+    }
+
+
+    .nav a {
+
+        width: 100%;
+
+        padding: 15px 0;
+
+        border-bottom:
+            1px solid var(--line);
+
+        font-size: 0.74rem;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height: 92vh;
+
+        padding-left: 7vw;
+
+        background-position:
+            65% center;
+
+    }
+
+
+    /* GRIDS */
+
+    .intro-grid,
+    .studio,
+    .artists-inner,
+    .contact-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+    }
+
+
+    .studio {
+
+        padding-top: 90px;
+
+        padding-bottom: 90px;
+
+    }
+
+
+    .studio-info {
+
+        padding-top: 90px;
+
+        padding-bottom: 90px;
+
+    }
+
+
+    /* TÍTULOS */
+
+    .section-heading {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    /* SERVIÇOS */
+
+    .service-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+
+    /* CTA */
+
+    .cta {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+/* =========================================================
+   24. TELEMÓVEL
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+
+    /* HEADER */
+
+    .site-header {
+
+        height: 72px;
+
+    }
+
+
+    .brand img {
+
+        width: 120px;
+
+        height: 48px;
+
+    }
+
+
+    .nav {
+
+        top: 72px;
+
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height: 92vh;
+
+        padding:
+            110px 7vw 70px;
+
+    }
+
+
+    .hero h1 {
+
+        font-size: 3.1rem;
+
+    }
+
+
+    .hero p {
+
+        font-size: 0.96rem;
+
+    }
+
+
+    .hero-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+
+    /* SEÇÕES */
+
+    .section {
+
+        padding:
+            85px 7vw;
+
+    }
+
+
+    /* STUDIO */
+
+    .studio {
+
+        gap: 35px;
+
+    }
+
+
+    .studio-copy h2 {
+
+        margin:
+            20px 0;
+
+    }
+
+
+    .studio-info {
+
+        padding:
+            80px 7vw;
+
+    }
+
+
+    .studio-info .section-heading {
+
+        margin-bottom: 35px;
+
+    }
+
+
+    /* SERVIÇOS */
+
+    .service-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .service-card {
+
+        min-height: 210px;
+
+    }
+
+
+    .studio-info .service-card {
+
+        min-height: 190px;
+
+        padding: 28px;
+
+    }
+
+
+    /* PORTFÓLIO */
+
+    .project-card {
+
+        grid-template-columns:
+            48px 1fr 45px;
+
+        padding:
+            20px;
+
+    }
+
+
+    .project-card h3 {
+
+        font-size: 0.98rem;
+
+    }
+
+
+    /* CONTACTOS */
+
+    .contact-grid {
+
+        gap: 40px;
+
+    }
+
+
+    .contact-list a {
+
+        min-height: 70px;
+
+    }
+
+
+    .contact-list a strong {
+
+        font-size: 0.90rem;
+
+    }
+
+
+    .contact-list span {
+
+        font-size: 0.68rem;
+
+        text-align: right;
+
+    }
+
+
+    /* CTA */
+
+    .cta {
+
+        padding:
+            75px 7vw;
+
+    }
+
+
+    /* FOOTER */
+
+    footer {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding:
+            35px 7vw;
+
+    }
+
+}
+
+
+/* =========================================================
+   25. ECRÃS MUITO PEQUENOS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+
+    .hero h1 {
+
+        font-size: 2.65rem;
+
+    }
+
+
+    h2 {
+
+        font-size: 2.35rem;
+
+    }
+
+
+    .hero-actions {
+
+        gap: 10px;
+
+    }
+
+
+    .project-card {
+
+        grid-template-columns:
+            35px 1fr 40px;
+
+    }
+
+
+    .studio-info .service-card {
+
+        padding: 24px;
+
+    }
+
+
+    .contact-list a {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 5px;
+
+        padding: 14px 0;
+
+    }
+
+
+    .contact-list span {
+
+        text-align: left;
+
+    }
+
+}
+```css
+/* =========================================================
+   ANIMAÇÕES CONTROLADAS PELO JAVASCRIPT
+   ========================================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+```
+```css
+/* ========================================
+   INVICTUS VIBES MUSIC | ANIMACOES PRO
+   ======================================== */
+
+/* Rolagem suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animacao dos botoes */
+button,
+.btn,
+.button,
+a.btn {
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.button:hover,
+a.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+}
+
+/* Efeito dourado ao clicar */
+button:active,
+.btn:active,
+.button:active {
+    transform: scale(0.96);
+}
+
+/* Animacao do logotipo */
+.logo img,
+.site-logo img {
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+}
+
+.logo img:hover,
+.site-logo img:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.55));
+}
+
+/* Efeito nos cartoes do portfolio */
+.project-card {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    border-color: #d4af37;
+}
+
+/* Animacao das imagens */
+.project-card img,
+.hero img {
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Brilho suave nos botoes de reproducao */
+.play-button {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+/* Entrada elegante das secoes */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animacao da navegacao */
+.nav a {
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: #d4af37;
+}
+
+/* Linha dourada animada nos links */
+.nav a {
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* Animacao do titulo principal */
+.hero h1 {
+    animation: invictusEntrance 1s ease both;
+}
+
+.hero p {
+    animation: invictusEntrance 1s ease 0.2s both;
+}
+
+.hero .btn,
+.hero button {
+    animation: invictusEntrance 1s ease 0.4s both;
+}
+
+/* Movimento de entrada */
+@keyframes invictusEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respeitar utilizadores que preferem
+   movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+```
+
+```css
+/* ==========================================
+   FUNDO CINEMATOGRAFICO - INVICTUS VIBES
+   ========================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Camada de fundo */
+.cinematic-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(75, 52, 12, 0.16),
+            transparent 70%
+        );
+    --light-x: 0px;
+    --light-y: 0px;
+}
+
+/* Feixes de luz dourada */
+.gold-light {
+    position: absolute;
+    width: 65%;
+    height: 150%;
+    top: -25%;
+    left: 10%;
+    opacity: 0.2;
+    filter: blur(65px);
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.04) 25%,
+        rgba(255, 207, 92, 0.32) 50%,
+        rgba(212, 175, 55, 0.05) 75%,
+        transparent 100%
+    );
+    transform: rotate(25deg);
+    animation: goldLightMove 12s ease-in-out infinite alternate;
+}
+
+.gold-light-one {
+    left: -15%;
+    animation-duration: 14s;
+}
+
+.gold-light-two {
+    left: 35%;
+    opacity: 0.12;
+    transform: rotate(-25deg);
+    animation-delay: -5s;
+    animation-duration: 18s;
+}
+
+.gold-light-three {
+    left: 65%;
+    width: 35%;
+    opacity: 0.15;
+    transform: rotate(40deg);
+    animation-delay: -8s;
+    animation-duration: 16s;
+}
+
+/* Brilho central */
+.gold-glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.15) 0%,
+        rgba(212, 175, 55, 0.05) 35%,
+        transparent 70%
+    );
+    filter: blur(20px);
+    transform: translate(
+        calc(-50% + var(--light-x)),
+        calc(-50% + var(--light-y))
+    );
+    animation: goldGlowPulse 7s ease-in-out infinite alternate;
+}
+
+/* Movimento lento das luzes */
+@keyframes goldLightMove {
+    0% {
+        translate: -4% -2%;
+        opacity: 0.08;
+    }
+
+    50% {
+        opacity: 0.23;
+    }
+
+    100% {
+        translate: 8% 3%;
+        opacity: 0.13;
+    }
+}
+
+/* Respiracao do brilho central */
+@keyframes goldGlowPulse {
+    from {
+        opacity: 0.55;
+        scale: 0.85;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.15;
+    }
+}
+
+/* Ajustes para telemoveis */
+@media (max-width: 850px) {
+    .gold-light {
+        filter: blur(45px);
+        opacity: 0.12;
+    }
+
+    .gold-glow {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* Desativar movimento quando necessario */
+@media (prefers-reduced-motion: reduce) {
+    .gold-light,
+    .gold-glow {
+        animation: none !important;
+    }
+}
+```
